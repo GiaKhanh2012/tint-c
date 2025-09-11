@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tin tức hôm nay</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>📰 Tin tức hôm nay có gì 😍</h1>
+    <div class="grid">
+        <div class="card">
+            <img src="https://sumato.edu.vn/wp-content/uploads/2023/09/cong-nghe-AI-1.jpg" alt="AI news">
+            <div class="card-content">
+                <h2>AI thay đổi thế giới công nghệ</h2>
+                <p>Các chuyên gia dự đoán AI sẽ đóng vai trò trung tâm trong y tế, giáo dục và kinh tế trong 5 năm tới.
+                </p>
+                <a href="#" class="btn">Đọc thêm</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2023/9/14/ngoai-hanh-tinh-k2-18-b-16947040680371715361496.jpg"
+                alt="Space news">
+            <div class="card-content">
+                <h2>NASA phát hiện hành tinh mới</h2>
+                <p>Một hành tinh có kích thước tương tự Trái Đất được phát hiện, nằm trong vùng có thể tồn tại sự sống.
+                </p>
+                <a href="#" class="btn">Đọc thêm</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn.tienphong.vn/images/814b5533c866dc3540018a126103e935f45a948d8b5906d2c516f1ca2f58ae550f17fa2add7496def1e0d9134008fbc1/2-5468.jpg"
+                alt="Sport news">
+            <div class="card-content">
+                <h2>Đội tuyển quốc gia lập kỳ tích</h2>
+                <p>Trong trận chung kết kịch tính, đội tuyển đã giành chiến thắng nghẹt thở và mang về chiếc cúp danh
+                    giá.</p>
+                <a href="#" class="btn">Đọc thêm</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
