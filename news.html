@@ -2,112 +2,211 @@
 <html lang="vi">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Tin tức hôm nay</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trang Đăng nhập & Tin tức</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f8f9fa;
             margin: 0;
+            padding: 0;
+            background: #f0f0f0;
+        }
+
+        #authPage,
+        #newsPage,
+        #detailPage {
+            display: none;
             padding: 20px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #222;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .card {
+            max-width: 600px;
+            margin: 40px auto;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            transition: transform 0.2s;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #aaa;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        #authPage {
+            display: block;
         }
 
-        .card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .card-content {
-            padding: 15px;
-        }
-
-        .card h2 {
-            font-size: 18px;
-            margin: 0 0 10px;
-            color: #333;
-        }
-
-        .card p {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 10px 15px;
-            background: #007bff;
-            color: white;
-            border-radius: 6px;
-            text-decoration: none;
+        h2 {
             text-align: center;
         }
 
-        .btn:hover {
-            background: #0056b3;
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 1em;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            background: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .switch-link {
+            margin-top: 10px;
+            text-align: center;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        .news-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+
+        .news-item:last-child {
+            border: none;
+        }
+
+        .news-title {
+            font-weight: bold;
+            cursor: pointer;
+            color: #007bff;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            cursor: pointer;
+            color: #007bff;
         }
     </style>
 </head>
 
 <body>
-    <h1>📰 Tin tức hôm nay có gì 😍</h1>
-    <div class="grid">
-        <div class="card">
-            <img src="https://sumato.edu.vn/wp-content/uploads/2023/09/cong-nghe-AI-1.jpg" alt="AI news">
-            <div class="card-content">
-                <h2>AI thay đổi thế giới công nghệ</h2>
-                <p>Các chuyên gia dự đoán AI sẽ đóng vai trò trung tâm trong y tế, giáo dục và kinh tế trong 5 năm tới.
-                </p>
-                <a href="#" class="btn">Đọc thêm</a>
-            </div>
-        </div>
-        <div class="card">
-            <img src="https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2023/9/14/ngoai-hanh-tinh-k2-18-b-16947040680371715361496.jpg"
-                alt="Space news">
-            <div class="card-content">
-                <h2>NASA phát hiện hành tinh mới</h2>
-                <p>Một hành tinh có kích thước tương tự Trái Đất được phát hiện, nằm trong vùng có thể tồn tại sự sống.
-                </p>
-                <a href="#" class="btn">Đọc thêm</a>
-            </div>
-        </div>
-        <div class="card">
-            <img src="https://cdn.tienphong.vn/images/814b5533c866dc3540018a126103e935f45a948d8b5906d2c516f1ca2f58ae550f17fa2add7496def1e0d9134008fbc1/2-5468.jpg"
-                alt="Sport news">
-            <div class="card-content">
-                <h2>Đội tuyển quốc gia lập kỳ tích</h2>
-                <p>Trong trận chung kết kịch tính, đội tuyển đã giành chiến thắng nghẹt thở và mang về chiếc cúp danh
-                    giá.</p>
-                <a href="#" class="btn">Đọc thêm</a>
-            </div>
-        </div>
+
+    <div id="authPage">
+        <h2>Đăng nhập</h2>
+        <form id="loginForm">
+            <input type="text" placeholder="Tên đăng nhập" required>
+            <input type="password" placeholder="Mật khẩu" required>
+            <button type="submit">Đăng nhập</button>
+        </form>
+        <div class="switch-link" id="goRegister">Chưa có tài khoản? Đăng ký</div>
+
+        <h2 style="margin-top:30px;" id="registerTitle" hidden>Đăng ký</h2>
+        <form id="registerForm" hidden>
+            <input type="text" placeholder="Tên đăng nhập mới" required>
+            <input type="password" placeholder="Mật khẩu" required>
+            <input type="password" placeholder="Nhập lại mật khẩu" required>
+            <button type="submit">Đăng ký</button>
+        </form>
+        <div class="switch-link" id="goLogin" hidden>Đã có tài khoản? Đăng nhập</div>
     </div>
+
+    <div id="newsPage">
+        <h2>Trang Tin Tức</h2>
+        <div id="newsList"></div>
+    </div>
+
+    <div id="detailPage">
+        <h2 id="detailTitle"></h2>
+        <p id="detailContent"></p>
+        <div class="back-link" id="backToNews">← Quay lại danh sách tin tức</div>
+    </div>
+
+    <script>
+        const authPage = document.getElementById('authPage');
+        const newsPage = document.getElementById('newsPage');
+        const detailPage = document.getElementById('detailPage');
+
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const goRegister = document.getElementById('goRegister');
+        const goLogin = document.getElementById('goLogin');
+        const registerTitle = document.getElementById('registerTitle');
+
+        const newsList = document.getElementById('newsList');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailContent = document.getElementById('detailContent');
+        const backToNews = document.getElementById('backToNews');
+
+        const articles = [
+            { id: 1, title: "Tin tức 1", summary: "Tóm tắt tin tức 1", content: "Nội dung chi tiết tin tức 1." },
+            { id: 2, title: "Tin tức 2", summary: "Tóm tắt tin tức 2", content: "Nội dung chi tiết tin tức 2." },
+            { id: 3, title: "Tin tức 3", summary: "Tóm tắt tin tức 3", content: "Nội dung chi tiết tin tức 3." },
+            { id: 4, title: "Tin tức 4", summary: "Tóm tắt tin tức 4", content: "Nội dung chi tiết tin tức 4." },
+            { id: 5, title: "Tin tức 5", summary: "Tóm tắt tin tức 5", content: "Nội dung chi tiết tin tức 5." },
+            { id: 6, title: "Tin tức 6", summary: "Tóm tắt tin tức 6", content: "Nội dung chi tiết tin tức 6." }
+        ];
+
+        function showLogin() {
+            registerForm.hidden = true;
+            registerTitle.hidden = true;
+            goLogin.hidden = true;
+            loginForm.style.display = 'block';
+            goRegister.style.display = 'block';
+        }
+        function showRegister() {
+            registerForm.hidden = false;
+            registerTitle.hidden = false;
+            goLogin.hidden = false;
+            loginForm.style.display = 'none';
+            goRegister.style.display = 'none';
+        }
+
+        goRegister.onclick = () => {
+            showRegister();
+        };
+        goLogin.onclick = () => {
+            showLogin();
+        };
+
+        loginForm.addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Đăng nhập thành công!');
+            authPage.style.display = 'none';
+            newsPage.style.display = 'block';
+            renderNewsList();
+        });
+
+        registerForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const inputs = registerForm.querySelectorAll('input');
+            if (inputs[1].value !== inputs[2].value) {
+                alert('Mật khẩu nhập lại không khớp!');
+                return;
+            }
+            alert('Đăng ký thành công! Vui lòng đăng nhập.');
+            showLogin();
+        });
+
+        function renderNewsList() {
+            newsList.innerHTML = '';
+            articles.forEach(article => {
+                const div = document.createElement('div');
+                div.className = 'news-item';
+                div.innerHTML = `<div class="news-title">${article.title}</div><div>${article.summary}</div>`;
+                div.onclick = () => {
+                    showDetail(article.id);
+                };
+                newsList.appendChild(div);
+            });
+        }
+
+        function showDetail(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+            detailTitle.textContent = article.title;
+            detailContent.textContent = article.content;
+            newsPage.style.display = 'none';
+            detailPage.style.display = 'block';
+        }
+
+        backToNews.onclick = () => {
+            detailPage.style.display = 'none';
+            newsPage.style.display = 'block';
+        }
+    </script>
+
 </body>
 
 </html>
