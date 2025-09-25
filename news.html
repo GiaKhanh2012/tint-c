@@ -4,208 +4,221 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Trang Đăng nhập & Tin tức</title>
+    <title>Trang Tin Tức Đơn Giản</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 0;
-            background: #f0f0f0;
+            background: #f9f9f9;
         }
 
-        #authPage,
-        #newsPage,
-        #detailPage {
+        header,
+        footer {
+            background-color: #004080;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav {
+            margin: 1rem 0;
+        }
+
+        nav label {
+            margin: 0 10px;
+            cursor: pointer;
+            color: #004080;
+            font-weight: bold;
+        }
+
+        nav label:hover {
+            color: #0066cc;
+        }
+
+        input[type="radio"] {
             display: none;
-            padding: 20px;
-            max-width: 600px;
-            margin: 40px auto;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 0 10px #aaa;
         }
 
-        #authPage {
+        /* Sections mặc định ẩn */
+        section {
+            display: none;
+            padding: 1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hiện section khi radio tương ứng được check */
+        #tab-home:checked~main #home,
+        #tab-article1:checked~main #article1,
+        #tab-article2:checked~main #article2,
+        #tab-login:checked~main #login,
+        #tab-register:checked~main #register {
             display: block;
         }
 
-        h2 {
-            text-align: center;
+        /* Giao diện tin tức */
+        .news-item {
+            border-left: 5px solid #004080;
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
         }
 
-        input {
+        .news-item h2 {
+            margin: 0;
+            color: #004080;
+        }
+
+        .news-item p {
+            margin: 0.3rem 0 0.6rem 0;
+            color: #333;
+        }
+
+        .news-item label {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Form đơn giản */
+        form {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
             width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            font-size: 1em;
+            padding: 0.7rem;
+            margin: 0.5rem 0 1rem 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
         }
 
         button {
-            width: 100%;
-            padding: 10px;
-            font-size: 1em;
-            background: #007bff;
-            border: none;
+            background-color: #004080;
             color: white;
-            cursor: pointer;
-        }
-
-        .switch-link {
-            margin-top: 10px;
-            text-align: center;
-            color: #007bff;
-            cursor: pointer;
-        }
-
-        .news-item {
-            border-bottom: 1px solid #ddd;
-            padding: 10px 0;
-        }
-
-        .news-item:last-child {
             border: none;
+            padding: 0.8rem 1rem;
+            width: 100%;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
         }
 
-        .news-title {
-            font-weight: bold;
-            cursor: pointer;
-            color: #007bff;
+        button:hover {
+            background-color: #0066cc;
         }
 
-        .back-link {
-            margin-top: 20px;
-            display: inline-block;
+        /* Link nhỏ dưới form */
+        .form-footer {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .form-footer label {
+            color: #004080;
+            text-decoration: underline;
             cursor: pointer;
-            color: #007bff;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 
 <body>
 
-    <div id="authPage">
-        <h2>Đăng nhập</h2>
-        <form id="loginForm">
-            <input type="text" placeholder="Tên đăng nhập" required>
-            <input type="password" placeholder="Mật khẩu" required>
-            <button type="submit">Đăng nhập</button>
-        </form>
-        <div class="switch-link" id="goRegister">Chưa có tài khoản? Đăng ký</div>
+    <header>
+        <h1>📰 Trang Tin Tức Đơn Giản</h1>
+        <nav>
+            <label for="tab-home">Trang chủ</label>
+            <label for="tab-login">Đăng nhập</label>
+            <label for="tab-register">Đăng ký</label>
+        </nav>
+    </header>
 
-        <h2 style="margin-top:30px;" id="registerTitle" hidden>Đăng ký</h2>
-        <form id="registerForm" hidden>
-            <input type="text" placeholder="Tên đăng nhập mới" required>
-            <input type="password" placeholder="Mật khẩu" required>
-            <input type="password" placeholder="Nhập lại mật khẩu" required>
-            <button type="submit">Đăng ký</button>
-        </form>
-        <div class="switch-link" id="goLogin" hidden>Đã có tài khoản? Đăng nhập</div>
-    </div>
+    <!-- Radio controls ẩn -->
+    <input type="radio" name="tabs" id="tab-home" checked>
+    <input type="radio" name="tabs" id="tab-article1">
+    <input type="radio" name="tabs" id="tab-article2">
+    <input type="radio" name="tabs" id="tab-login">
+    <input type="radio" name="tabs" id="tab-register">
 
-    <div id="newsPage">
-        <h2>Trang Tin Tức</h2>
-        <div id="newsList"></div>
-    </div>
+    <main>
+        <!-- Trang chủ -->
+        <section id="home">
+            <div class="news-item">
+                <h2>Tin tức 1</h2>
+                <p>Một đoạn mô tả ngắn cho bài viết tin tức số 1...</p>
+                <label for="tab-article1">Xem chi tiết</label>
+            </div>
 
-    <div id="detailPage">
-        <h2 id="detailTitle"></h2>
-        <p id="detailContent"></p>
-        <div class="back-link" id="backToNews">← Quay lại danh sách tin tức</div>
-    </div>
+            <div class="news-item">
+                <h2>Tin tức 2</h2>
+                <p>Một đoạn mô tả ngắn cho bài viết tin tức số 2...</p>
+                <label for="tab-article2">Xem chi tiết</label>
+            </div>
+        </section>
 
-    <script>
-        const authPage = document.getElementById('authPage');
-        const newsPage = document.getElementById('newsPage');
-        const detailPage = document.getElementById('detailPage');
+        <!-- Chi tiết bài 1 -->
+        <section id="article1">
+            <label for="tab-home" style="cursor:pointer; color:#004080; text-decoration:underline;">← Quay lại Trang
+                chủ</label>
+            <h2>Tin tức 1</h2>
+            <p>Đây là nội dung chi tiết của bài viết tin tức số 1. Lorem ipsum dolor sit amet, consectetur adipiscing
+                elit. Sed quis libero ut velit ullamcorper commodo.</p>
+        </section>
 
-        const loginForm = document.getElementById('loginForm');
-        const registerForm = document.getElementById('registerForm');
-        const goRegister = document.getElementById('goRegister');
-        const goLogin = document.getElementById('goLogin');
-        const registerTitle = document.getElementById('registerTitle');
+        <!-- Chi tiết bài 2 -->
+        <section id="article2">
+            <label for="tab-home" style="cursor:pointer; color:#004080; text-decoration:underline;">← Quay lại Trang
+                chủ</label>
+            <h2>Tin tức 2</h2>
+            <p>Đây là nội dung chi tiết của bài viết tin tức số 2. Maecenas vitae quam nec lectus bibendum laoreet at
+                nec nibh. Proin ut diam vitae lacus sagittis hendrerit.</p>
+        </section>
 
-        const newsList = document.getElementById('newsList');
-        const detailTitle = document.getElementById('detailTitle');
-        const detailContent = document.getElementById('detailContent');
-        const backToNews = document.getElementById('backToNews');
+        <!-- Đăng nhập -->
+        <section id="login" class="form-container">
+            <h2>Đăng nhập</h2>
+            <form onsubmit="return false;">
+                <input type="text" placeholder="Tên đăng nhập" required>
+                <input type="password" placeholder="Mật khẩu" required>
+                <button type="submit">Đăng nhập</button>
+            </form>
+            <div class="form-footer">
+                <label for="tab-register">Chưa có tài khoản? Đăng ký</label>
+                <br>
+                <label for="tab-home">← Quay lại Trang chủ</label>
+            </div>
+        </section>
 
-        const articles = [
-            { id: 1, title: "Tin tức 1", summary: "Tóm tắt tin tức 1", content: "Nội dung chi tiết tin tức 1." },
-            { id: 2, title: "Tin tức 2", summary: "Tóm tắt tin tức 2", content: "Nội dung chi tiết tin tức 2." },
-            { id: 3, title: "Tin tức 3", summary: "Tóm tắt tin tức 3", content: "Nội dung chi tiết tin tức 3." },
-            { id: 4, title: "Tin tức 4", summary: "Tóm tắt tin tức 4", content: "Nội dung chi tiết tin tức 4." },
-            { id: 5, title: "Tin tức 5", summary: "Tóm tắt tin tức 5", content: "Nội dung chi tiết tin tức 5." },
-            { id: 6, title: "Tin tức 6", summary: "Tóm tắt tin tức 6", content: "Nội dung chi tiết tin tức 6." }
-        ];
+        <!-- Đăng ký -->
+        <section id="register" class="form-container">
+            <h2>Đăng ký</h2>
+            <form onsubmit="return false;">
+                <input type="text" placeholder="Tên người dùng" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Mật khẩu" required>
+                <button type="submit">Tạo tài khoản</button>
+            </form>
+            <div class="form-footer">
+                <label for="tab-login">Đã có tài khoản? Đăng nhập</label>
+                <br>
+                <label for="tab-home">← Quay lại Trang chủ</label>
+            </div>
+        </section>
+    </main>
 
-        function showLogin() {
-            registerForm.hidden = true;
-            registerTitle.hidden = true;
-            goLogin.hidden = true;
-            loginForm.style.display = 'block';
-            goRegister.style.display = 'block';
-        }
-        function showRegister() {
-            registerForm.hidden = false;
-            registerTitle.hidden = false;
-            goLogin.hidden = false;
-            loginForm.style.display = 'none';
-            goRegister.style.display = 'none';
-        }
-
-        goRegister.onclick = () => {
-            showRegister();
-        };
-        goLogin.onclick = () => {
-            showLogin();
-        };
-
-        loginForm.addEventListener('submit', e => {
-            e.preventDefault();
-            alert('Đăng nhập thành công!');
-            authPage.style.display = 'none';
-            newsPage.style.display = 'block';
-            renderNewsList();
-        });
-
-        registerForm.addEventListener('submit', e => {
-            e.preventDefault();
-            const inputs = registerForm.querySelectorAll('input');
-            if (inputs[1].value !== inputs[2].value) {
-                alert('Mật khẩu nhập lại không khớp!');
-                return;
-            }
-            alert('Đăng ký thành công! Vui lòng đăng nhập.');
-            showLogin();
-        });
-
-        function renderNewsList() {
-            newsList.innerHTML = '';
-            articles.forEach(article => {
-                const div = document.createElement('div');
-                div.className = 'news-item';
-                div.innerHTML = `<div class="news-title">${article.title}</div><div>${article.summary}</div>`;
-                div.onclick = () => {
-                    showDetail(article.id);
-                };
-                newsList.appendChild(div);
-            });
-        }
-
-        function showDetail(id) {
-            const article = articles.find(a => a.id === id);
-            if (!article) return;
-            detailTitle.textContent = article.title;
-            detailContent.textContent = article.content;
-            newsPage.style.display = 'none';
-            detailPage.style.display = 'block';
-        }
-
-        backToNews.onclick = () => {
-            detailPage.style.display = 'none';
-            newsPage.style.display = 'block';
-        }
-    </script>
+    <footer>
+        <p>&copy; 2025 Trang Tin Tức Đơn Giản</p>
+    </footer>
 
 </body>
 
